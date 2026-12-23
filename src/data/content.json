@@ -11,19 +11,16 @@
     "distance": 18
   },
   "meta": {
-    "title": "SobatAbsen — Absensi Digital QR + Selfie untuk Sekolah, Yayasan & Pabrik",
+    "title": "CekMate | Absensi Digital QR + Selfie untuk Sekolah, Yayasan & Pabrik",
     "description": "Absen cepat dengan scan QR dan selfie. Aman, privat, dan mudah. Mulai gratis hingga 40 anggota.",
-    "ogTitle": "SobatAbsen — Absensi Digital QR + Selfie",
+    "ogTitle": "CekMate | Absensi Digital QR + Selfie",
     "themeColor": "#ffffff",
     "ogType": "website",
     "twitterCard": "summary_large_image"
   },
   "brand": {
-    "name": "SobatAbsen",
-    "prefix": "sobat",
-    "suffix": "absen",
-    "mark": "✳",
-    "homeLabel": "SobatAbsen beranda"
+    "name": "CekMate",
+    "homeLabel": "Beranda CekMate"
   },
   "header": {
     "menuLabel": "Buka menu",
@@ -37,12 +34,11 @@
   ],
   "hero": {
     "lines": ["Absen selesai", "dalam hitungan detik."],
-    "primaryCta": "Mulai Jelajahi",
+    "primaryCta": "Lihat Cara Absen",
     "primaryCtaHref": "#cara-kerja",
     "secondaryCta": "Paket",
     "secondaryCtaHref": "#paket",
-    "accentColor": "#c5e0ff",
-    "brandColors": ["#111", "#1878ec"]
+    "accentColor": "#c5e0ff"
   },
   "audience": {
     "heading": "Untuk berbagai lembaga.",
@@ -85,10 +81,27 @@
     "headingAccent": "utama.",
     "ariaLabel": "Daftar Fitur",
     "items": [
-      { "id": "lokasi", "title": "Deteksi Lokasi", "desc": "Presensi hanya sah di dalam radius yang ditentukan.", "alt": "Tampilan verifikasi lokasi GPS SobatAbsen dengan radius 100m" },
-      { "id": "qr", "title": "Scan Kode QR", "desc": "Scan lewat browser ponsel tanpa instal aplikasi.", "alt": "Tampilan pemindaian kode QR lokasi SobatAbsen" },
-      { "id": "selfie", "title": "Foto Selfie", "desc": "Foto langsung di tempat, terhapus otomatis demi privasi.", "alt": "Tampilan verifikasi wajah dan foto selfie langsung SobatAbsen" },
-      { "id": "admin", "title": "Control Penuh Lewat Admin", "desc": "Pantau kehadiran real-time dan ekspor ke Excel.", "alt": "Dashboard admin SobatAbsen untuk memantau rekap kehadiran" }
+      { "id": "lokasi", "title": "Deteksi Lokasi", "desc": "Presensi hanya sah di dalam radius yang ditentukan.", "alt": "Tampilan verifikasi lokasi GPS CekMate dengan radius 100m" },
+      { "id": "qr", "title": "Scan Kode QR", "desc": "Scan lewat browser ponsel tanpa instal aplikasi.", "alt": "Tampilan pemindaian kode QR lokasi CekMate" },
+      { "id": "selfie", "title": "Foto Selfie", "desc": "Foto langsung di tempat, terhapus otomatis demi privasi.", "alt": "Tampilan verifikasi wajah dan foto selfie langsung CekMate" },
+      { "id": "admin", "title": "Kontrol Admin", "desc": "Pantau kehadiran real-time dan ekspor ke Excel.", "alt": "Dashboard admin CekMate untuk memantau rekap kehadiran" }
+    ]
+  },
+  "exam": {
+    "status": "Dalam pengembangan",
+    "packages": "Pro dan Custom Institusi",
+    "heading": "Dari absen ke ujian dengan satu akun.",
+    "intro": "Kami sedang menyiapkan ujian online untuk kelas dan pelatihan. Peserta akan memakai akun CekMate yang sama.",
+    "steps": [
+      { "title": "Siapkan soal", "body": "Tulis soal atau impor dari Excel. Simpan pilihan ganda, pilihan ganda kompleks, dan esai di bank soal." },
+      { "title": "Atur sesi ujian", "body": "Pilih kelas, jadwal, dan durasi. Setelah admin menyetujui ujian, bagikan kode kepada peserta." },
+      { "title": "Rekap nilai", "body": "Pilihan ganda dinilai otomatis. Sub-admin mengoreksi esai dan mengonfirmasi hasil sebelum rekap diunduh ke Excel." }
+    ],
+    "pro": "Lihat Pro",
+    "custom": "Lihat Custom Institusi",
+    "modes": [
+      { "label": "Absen + ujian", "hint": "Cukup absen sekali pada sesi terkait, lalu masukkan kode ujian." },
+      { "label": "Ujian saja", "hint": "Peserta masuk dengan akun dan kode ujian, tanpa QR, lokasi, atau swafoto." }
     ]
   },
   "plans": {
@@ -147,7 +160,7 @@
         "event": "Estimasi total",
         "custom": "Estimasi per bulan"
       },
-      "emptyEstimate": "—",
+      "emptyEstimate": "–",
       "rateLabel": {
         "event": " peserta × Rp",
         "custom": " anggota × Rp"
@@ -158,12 +171,12 @@
   },
   "comparison": {
     "headingPrefix": "Cara lama vs",
-    "caption": "Perbandingan absen cara lama dan absen dengan SobatAbsen",
+    "caption": "Perbandingan absen cara lama dan absen dengan CekMate",
     "pillAria": "Pilih tampilan perbandingan",
     "columns": {
       "aspect": "Aspek",
       "legacy": "Cara lama",
-      "sobat": "SobatAbsen"
+      "sobat": "CekMate"
     },
     "rows": [
       { "aspect": "Cara absen", "legacy": "Tulis nama di buku hadir", "sobat": "Scan QR lewat browser ponsel, tanpa aplikasi" },
@@ -177,15 +190,17 @@
   },
   "faq": {
     "heading": "Pertanyaan umum.",
-    "alt": "SobatAbsen",
     "items": [
-      { "q": "Apa itu SobatAbsen?", "a": "Aplikasi absensi digital dengan QR, selfie, dan pengecekan lokasi untuk memastikan kehadiran tercatat dengan benar." },
+      { "q": "Apa itu CekMate?", "a": "Aplikasi absensi digital dengan QR, selfie, dan pengecekan lokasi untuk memastikan kehadiran tercatat dengan benar." },
       { "q": "Apakah anggota harus mengunduh aplikasi?", "a": "Tidak. Anggota cukup membuka halaman absen lewat browser ponsel." },
       { "q": "Bagaimana jika ponsel anggota rusak atau tidak ada sinyal?", "a": "Admin dapat mengubah status kehadiran secara manual dari halaman rekap." },
       { "q": "Apakah foto selfie disimpan selamanya?", "a": "Tidak. Foto dihapus otomatis dalam 1–3 hari sesuai pengaturan lembaga." },
       { "q": "Bisakah satu lembaga punya banyak lokasi?", "a": "Bisa, dengan satu dashboard pada paket Hemat ke atas." },
       { "q": "Apa bedanya Event dan Hemat/Pro?", "a": "Paket Event dirancang untuk kegiatan sekali pakai selama 3–7 hari dan dibayar per peserta." },
-      { "q": "Bagaimana jika anggota melebihi kapasitas?", "a": "SobatAbsen akan mengarahkan Anda memilih paket dengan kapasitas yang sesuai." },
+      { "q": "Bagaimana jika anggota melebihi kapasitas?", "a": "CekMate akan mengarahkan Anda memilih paket dengan kapasitas yang sesuai." },
+      { "q": "Paket apa yang akan mendapat fitur ujian?", "a": "Ujian online masih dalam pengembangan untuk Pro dan Custom Institusi. Peserta yang terdaftar tidak perlu membeli paket pribadi." },
+      { "q": "Apakah peserta harus absen sebelum ujian?", "a": "Dalam rancangan mode Absensi dan Ujian, peserta cukup absen sekali pada sesi terkait. Mode Ujian Saja hanya memerlukan akun peserta dan kode ujian." },
+      { "q": "Kapan nilai ujian akan muncul?", "a": "Untuk ujian pilihan ganda biasa dan kompleks, nilai akan muncul setelah jawaban dikumpulkan. Jika ada esai, peserta menunggu koreksi dan konfirmasi Sub-admin." },
       { "q": "Metode bayar apa saja?", "a": "Tersedia QRIS, Virtual Account, dan e-wallet. Pembayaran pada halaman ini masih simulasi." }
     ]
   },
@@ -212,19 +227,20 @@
       "https://images.unsplash.com/photo-1746813629025-67ccab1f4edd",
       "https://images.unsplash.com/photo-1687360440741-f5df549b352d"
     ],
-    "featuredAttribution": "Contoh isi komentar · ganti dengan ulasan pelanggan",
+    "featuredAttribution": "Contoh komentar",
     "cardAttribution": "Contoh komentar",
     "wallAria": "Komentar bergerak; arahkan pointer atau fokuskan untuk menghentikan sementara.",
-    "columnsAria": "Contoh komentar SobatAbsen"
+    "columnsAria": "Contoh komentar CekMate"
   },
   "cta": {
     "heading": "Mulai absen lebih mudah.",
-    "primary": "Mulai Gratis",
-    "secondary": "Lihat Paket",
+    "primary": "Lihat Paket Absensi",
+    "secondary": "Pelajari Ujian",
+    "secondaryHref": "#ujian",
     "href": "#paket"
   },
   "footer": {
-    "copyright": "© 2026 SobatAbsen",
+    "copyright": "© 2026 CekMate",
     "email": "sobatabsen@gmail.com",
     "emailHref": "mailto:sobatabsen@gmail.com",
     "phone": "0812345678910",
@@ -301,10 +317,10 @@
     "footnote": "Tidak ada pembayaran atau data yang dikirim."
   },
   "seo": {
-    "softwareName": "SobatAbsen",
+    "softwareName": "CekMate",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
     "offerPlanIds": ["starter", "hemat", "pro"],
-    "faqIndexes": [0, 1, 3]
+    "faqIndexes": [0, 1, 3, 7, 8, 9]
   }
 }

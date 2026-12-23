@@ -1,17 +1,26 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import content from '../../data/content.json'
+import BrandLogo from '../BrandLogo.vue'
 import headerPhoto from '../../assets/header2.webp'
 import VariableProximity from '../VariableProximity.vue'
-import SplitText from '../SplitText.vue'
 
-const { hero, brand } = content
+const { hero } = content
 const heroProximityRef = ref<HTMLElement | null>(null)
 </script>
 
 <template>
   <section class="hero" id="top">
-    <img class="hero-photo" :src="headerPhoto" alt="" aria-hidden="true" />
+    <div class="hero-photo" aria-hidden="true">
+      <div class="hero-frame">
+        <img :src="headerPhoto" width="1376" height="768" fetchpriority="high" alt="" />
+        <!-- Keep the phone screen aligned with the original photo as the hero crops. -->
+        <svg viewBox="0 0 1376 768">
+          <rect x="463" y="404" width="90" height="21" rx="4" fill="#237ce5" />
+          <BrandLogo mark-only x="492" y="359" width="32" height="32" opacity=".8" />
+        </svg>
+      </div>
+    </div>
     <div class="hero-text">
       <h1 class="hero-title" ref="heroProximityRef">
         <span class="hero-split">
@@ -33,9 +42,7 @@ const heroProximityRef = ref<HTMLElement | null>(null)
       </div>
     </div>
     <div class="hero-corner" aria-hidden="true">
-      <SplitText :text="brand.prefix" tag="span" :color="hero.brandColors[0]" effect="rise" split-type="chars" trigger="load" :delay="35" :duration="1.6" :mask="true" text-align="left" />
-      <SplitText :text="brand.suffix" tag="span" :color="hero.brandColors[1]" effect="rise" split-type="chars" trigger="load" :delay="35" :duration="1.6" :mask="true" text-align="left" />
-      <i>{{ brand.mark }}</i>
+      <BrandLogo />
     </div>
   </section>
 </template>

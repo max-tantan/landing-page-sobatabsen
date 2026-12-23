@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BrandLogo from '../BrandLogo.vue'
 import content from '../../data/content.json'
 import { blurHeading } from '../../data/ui'
 import BlurText from '../BlurText.vue'
@@ -12,7 +13,7 @@ const { cta } = content
       <h2><BlurText v-bind="blurHeading" tag="span" :text="cta.heading" /></h2>
       <div class="hero-actions">
         <a class="hero-pill-btn cta-pill-primary" :href="cta.href">{{ cta.primary }}</a>
-        <a class="hero-pill-btn cta-pill-outline" :href="cta.href">
+        <a class="hero-pill-btn cta-pill-outline" :href="cta.secondaryHref">
           <span>{{ cta.secondary }}</span>
           <svg class="hero-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 19V5" />
@@ -21,6 +22,6 @@ const { cta } = content
         </a>
       </div>
     </div>
-    <span class="cta-star">✳</span>
+    <BrandLogo mark-only class="cta-mark" aria-hidden="true" />
   </section>
 </template>

@@ -45,6 +45,17 @@ async function switchPlanTab(tab: 'monthly' | 'oneoff') {
   cleanupPlanTabAnimation = animatePlanTabChange(previousHeight)
 }
 
+async function showPlan(id: 'pro' | 'custom') {
+  cleanupPlanTabAnimation()
+  planTab.value = id === 'pro' ? 'monthly' : 'oneoff'
+  await nextTick()
+  const card = document.getElementById(`plan-${id}`)
+  card?.focus({ preventScroll: true })
+  card?.scrollIntoView({ block: 'start' })
+}
+
+defineExpose({ showPlan })
+
 function handlePlanTabChange(value: string) {
   if (value === 'monthly' || value === 'oneoff') void switchPlanTab(value)
 }
@@ -60,7 +71,7 @@ onBeforeUnmount(() => cleanupPlanTabAnimation())
     <RubberSegment :items="copy.tabs" :value="planTab" track-color="#fff" thumb-color="#111" text-color="#111" active-text-color="#fff" size="md" :radius="999" :inset="3" equal-slots :stretch="100" :squash="3" :speed="1" :glide="75" draggable :aria-label="copy.ariaLabel" class-name="plan-tabs rubber-segment-plan" @change="handlePlanTabChange" />
 
     <div v-if="planTab === 'monthly'" class="plans-grid">
-      <article v-for="plan in PLANS.filter(p => p.type === 'bulanan')" :key="plan.id" class="plan-card" :class="{ popular: plan.id === 'pro', value: plan.id === 'hemat' }">
+      <article v-for="plan in PLANS.filter(p => p.type === 'bulanan')" :key="plan.id" :id="`plan-${plan.id}`" tabindex="-1" :aria-label="plan.name" class="plan-card" :class="{ popular: plan.id === 'pro', value: plan.id === 'hemat' }">
         <div class="plan-summary">
           <svg v-if="plan.id === 'pro'" class="plan-orbit" viewBox="0 0 100 100" fill="none" aria-hidden="true">
             <circle cx="50" cy="50" r="34" stroke="currentColor" stroke-width="1" opacity=".35" />
@@ -86,6 +97,7 @@ onBeforeUnmount(() => cleanupPlanTabAnimation())
           </div>
           <button class="button plan-button" :class="{ 'button-dark': plan.id !== 'pro' }" @click="choose(plan)">{{ plan.id === 'starter' ? copy.free.button : copy.choose + plan.name }} <span>→</span></button>
         </div>
+        <p v-if="plan.examPlanned" class="exam-note">Ujian online · {{ content.exam.status }}</p>
         <ul>
           <li v-for="feature in plan.features" :key="feature"><b>✓</b>{{ feature }}</li>
         </ul>
@@ -93,7 +105,7 @@ onBeforeUnmount(() => cleanupPlanTabAnimation())
     </div>
 
     <div v-else class="plans-grid oneoff-grid">
-      <article v-for="plan in PLANS.filter(p => p.type === 'eceran')" :key="plan.id" class="plan-card calc-card" :class="{ value: plan.id === 'event', popular: plan.id === 'custom' }">
+      <article v-for="plan in PLANS.filter(p => p.type === 'eceran')" :key="plan.id" :id="`plan-${plan.id}`" tabindex="-1" :aria-label="plan.name" class="plan-card calc-card" :class="{ value: plan.id === 'event', popular: plan.id === 'custom' }">
         <div class="plan-summary">
           <svg v-if="plan.id === 'custom'" class="plan-orbit" viewBox="0 0 100 100" fill="none" aria-hidden="true">
             <circle cx="50" cy="50" r="34" stroke="currentColor" stroke-width="1" opacity=".35" />
@@ -130,6 +142,7 @@ onBeforeUnmount(() => cleanupPlanTabAnimation())
           </div>
           <button class="button plan-button" :disabled="plan.id === 'event' ? !eventValid : !customValid" @click="choose(plan)">{{ copy.choose + plan.name }} <span>→</span></button>
         </div>
+        <p v-if="plan.examPlanned" class="exam-note">Ujian online · {{ content.exam.status }}</p>
         <ul>
           <li v-for="feature in plan.features" :key="feature"><b>✓</b>{{ feature }}</li>
         </ul>

@@ -16,6 +16,7 @@ import MockupSection from './components/MockupSection.vue'
 import FeaturesShowcase from './components/FeaturesShowcase.vue'
 import TestimonialsSection from './components/TestimonialsSection.vue'
 
+const plansRef = ref<InstanceType<typeof PlansSection> | null>(null)
 const checkoutRef = ref<InstanceType<typeof CheckoutModal> | null>(null)
 let cleanupAnimations = () => {}
 
@@ -34,8 +35,8 @@ onBeforeUnmount(() => cleanupAnimations())
     <AudienceSection />
     <HowItWorksSection />
     <MockupSection />
-    <FeaturesShowcase />
-    <PlansSection @select="openCheckout" />
+    <FeaturesShowcase @view-plan="plansRef?.showPlan($event)" />
+    <PlansSection ref="plansRef" @select="openCheckout" />
     <ComparisonSection />
     <FaqSection />
     <TestimonialsSection />

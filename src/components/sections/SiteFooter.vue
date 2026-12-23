@@ -1,13 +1,14 @@
 <script setup lang="ts">
+import BrandLogo from '../BrandLogo.vue'
 import content from '../../data/content.json'
 
-const { brand, nav, footer } = content
+const { nav, footer } = content
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="footer-main">
-      <a href="#top" class="brand footer-brand">{{ brand.prefix }}<span>{{ brand.suffix }}</span><i>{{ brand.mark }}</i></a>
+      <a href="#top" class="brand footer-brand"><BrandLogo /></a>
       <nav class="footer-nav" :aria-label="footer.ariaLabel">
         <a v-for="item in nav" :key="item.href" :href="item.href">{{ item.label }}</a>
       </nav>

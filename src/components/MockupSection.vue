@@ -3,13 +3,18 @@ import { ref } from 'vue'
 import content from '../data/content.json'
 import { blurHeading } from '../data/ui'
 import BlurText from './BlurText.vue'
+import DashboardPreview from './DashboardPreview.vue'
 import beranda from '../assets/mockup-beranda.webp'
 import kehadiran from '../assets/mockup-kehadiran.webp'
 import sesiAbsensi from '../assets/mockup-sesi-absensi.webp'
 
 const { mockup } = content
-const images = [beranda, kehadiran, sesiAbsensi]
-const slides = mockup.slides.map((slide, index) => ({ ...slide, img: images[index] }))
+const images = [
+  { src: beranda, height: 513 },
+  { src: kehadiran, height: 486 },
+  { src: sesiAbsensi, height: 486 },
+]
+const slides = mockup.slides.map((slide, index) => ({ ...slide, img: images[index].src, height: images[index].height }))
 const index = ref(0)
 const preview = ref<HTMLDialogElement | null>(null)
 // shortcut: manual controls only; add swipe or autoplay if engagement data justifies it
@@ -31,7 +36,7 @@ function closePreview() { preview.value?.close() }
       </button>
       <button class="mockup-stage" type="button" :aria-label="mockup.aria.enlarge" @click="openPreview">
         <Transition name="mockup-swap" mode="out-in">
-          <img :key="index" :src="slides[index].img" :alt="slides[index].alt" loading="lazy" />
+          <DashboardPreview :key="index" :src="slides[index].img" :height="slides[index].height" :alt="slides[index].alt" />
         </Transition>
       </button>
       <button class="mockup-arrow mockup-next" type="button" :aria-label="mockup.aria.next" @click="step(1)">
@@ -48,7 +53,7 @@ function closePreview() { preview.value?.close() }
     </div>
     <dialog ref="preview" class="mockup-dialog" :aria-label="mockup.aria.preview" @click.self="closePreview">
       <button class="mockup-close" type="button" :aria-label="mockup.aria.closePreview" @click="closePreview">×</button>
-      <img :src="slides[index].img" :alt="slides[index].alt" />
+      <DashboardPreview :src="slides[index].img" :height="slides[index].height" :alt="slides[index].alt" />
     </dialog>
   </section>
 </template>
@@ -60,9 +65,9 @@ function closePreview() { preview.value?.close() }
 .mockup-stage{width:100%;aspect-ratio:1460/1268;padding:10px;border:1px solid #fff;border-radius:18px;background:var(--mint2);cursor:zoom-in}
 .mockup-dialog{width:min(92vw,1200px);max-width:none;max-height:92dvh;padding:0;border:0;background:transparent;overflow:visible}
 .mockup-dialog::backdrop{background:rgba(5,11,18,.82);backdrop-filter:blur(6px)}
-.mockup-dialog img{display:block;max-width:100%;max-height:86dvh;object-fit:contain;border-radius:12px}
+.mockup-dialog>svg{display:block;width:100%;max-height:86dvh;border-radius:12px}
 .mockup-close{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:#111;color:#fff;font-size:20px;line-height:1}
-.mockup-stage img{display:block;width:100%;height:100%;object-fit:contain}
+.mockup-stage>svg{display:block;width:100%;height:100%;object-fit:contain}
 .mockup-swap-enter-active,.mockup-swap-leave-active{transition:opacity .18s ease,transform .18s ease}
 .mockup-swap-enter-from{opacity:0;transform:translateX(8px)}
 .mockup-swap-leave-to{opacity:0;transform:translateX(-8px)}

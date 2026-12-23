@@ -3,14 +3,22 @@ import { ref } from 'vue'
 import content from '../data/content.json'
 import { blurHeading } from '../data/ui'
 import BlurText from './BlurText.vue'
+import ExamPreview from './ExamPreview.vue'
+import DashboardPreview from './DashboardPreview.vue'
 import mockupLokasi from '../assets/section fitur/mockup1.webp'
 import mockupQr from '../assets/section fitur/mockup2.webp'
 import mockupSelfie from '../assets/section fitur/mockup3.webp'
 import mockupAdmin from '../assets/mockup-kehadiran.webp'
 
+const emit = defineEmits<{ viewPlan: [id: 'pro' | 'custom'] }>()
 const { features } = content
-const images = [mockupLokasi, mockupQr, mockupSelfie, mockupAdmin]
-const items = features.items.map((item, index) => ({ ...item, img: images[index] }))
+const images = [
+  { src: mockupLokasi, width: 1056, height: 2036 },
+  { src: mockupQr, width: 1056, height: 2036 },
+  { src: mockupSelfie, width: 1056, height: 2036 },
+  { src: mockupAdmin, width: 560, height: 486 },
+]
+const items = features.items.map((item, index) => ({ ...item, img: images[index].src, width: images[index].width, height: images[index].height }))
 const activeIndex = ref(0)
 </script>
 
@@ -49,10 +57,12 @@ const activeIndex = ref(0)
           class="visual-panel"
           :class="{ active: activeIndex === index }"
         >
-          <img :src="item.img" :alt="item.alt" loading="lazy" />
+          <DashboardPreview v-if="item.id === 'admin'" :src="item.img" :height="item.height" :alt="item.alt" />
+          <img v-else :src="item.img" :width="item.width" :height="item.height" :alt="item.alt" loading="lazy" />
         </div>
       </div>
     </div>
+    <ExamPreview @view-plan="emit('viewPlan', $event)" />
   </section>
 </template>
 
@@ -168,7 +178,7 @@ const activeIndex = ref(0)
   pointer-events: auto;
 }
 
-.visual-panel img {
+.visual-panel > :is(img, svg) {
   max-width: 100%;
   max-height: 480px;
   width: auto;
@@ -243,14 +253,14 @@ const activeIndex = ref(0)
     padding: 6px;
   }
 
-  .visual-panel img {
+  .visual-panel > :is(img, svg) {
     max-height: 470px;
     width: 100%;
     height: 100%;
     object-fit: contain;
   }
 
-  .features-visual.is-admin-view .visual-panel img {
+  .features-visual.is-admin-view .visual-panel > :is(img, svg) {
     max-height: 340px;
   }
 }

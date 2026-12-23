@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import BrandLogo from '../BrandLogo.vue'
 import { ref } from 'vue'
 import content from '../../data/content.json'
 import { PLANS, rupiah, type Plan } from '../../data/plans'
 import CheckoutStepper from '../CheckoutStepper.vue'
 
-const { brand, checkout: copy } = content
+const { checkout: copy } = content
 const visible = ref(false)
 const step = ref(1)
 const selectedPlan = ref<Plan>(PLANS[0])
@@ -30,7 +31,7 @@ defineExpose({ open })
   <div v-if="visible" class="modal-backdrop" @click.self="close" @keydown.esc="close">
     <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
       <div class="checkout-topline">
-        <a href="#top" class="brand modal-brand">{{ brand.prefix }}<span>{{ brand.suffix }}</span><i>{{ brand.mark }}</i></a>
+        <a href="#top" class="brand modal-brand"><BrandLogo /></a>
         <button class="modal-close" :aria-label="copy.closeLabel" @click="close">×</button>
       </div>
       <CheckoutStepper :current-step="paymentState === 'success' ? 4 : step" :steps="copy.steps" />
@@ -65,7 +66,7 @@ defineExpose({ open })
             <template v-if="step === 1">
               <h2 id="checkout-title">{{ copy.plan.heading }}</h2>
               <div class="checkout-summary">
-                <div class="summary-icon">✳</div>
+                <div class="summary-icon"><BrandLogo mark-only width="18" aria-hidden="true" /></div>
                 <div>
                   <b>{{ selectedPlan.name }}</b>
                   <small>{{ selectedPlan.type === 'bulanan' ? copy.plan.monthly : copy.plan.oneoff }}</small>

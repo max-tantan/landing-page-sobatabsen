@@ -9,6 +9,7 @@ export type Plan = {
   pricePerPerson?: number
   capacity: { min?: number; max?: number }
   badge?: string
+  examPlanned?: boolean
   features: string[]
 }
 

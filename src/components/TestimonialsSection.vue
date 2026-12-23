@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BrandLogo from './BrandLogo.vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import content from '../data/content.json'
 import { blurHeading } from '../data/ui'
@@ -43,11 +44,11 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="testimonials-section" aria-labelledby="testimonials-title">
-    <div class="section-divider" aria-hidden="true"><span></span><b>✳</b><span></span></div>
+    <div class="section-divider" aria-hidden="true"><span></span><b><BrandLogo mark-only width="18" aria-hidden="true" /></b><span></span></div>
     <div class="testimonials-inner">
       <div class="testimonials-intro">
         <h2 id="testimonials-title"><BlurText v-bind="blurHeading" tag="span" :text="testimonials.heading" /></h2>
-        <a class="testimonials-cta" href="#paket"><span aria-hidden="true">✳</span> {{ testimonials.cta }} <b aria-hidden="true">↗</b></a>
+        <a class="testimonials-cta" href="#paket"><span aria-hidden="true"><BrandLogo mark-only width="18" aria-hidden="true" /></span> {{ testimonials.cta }} <b aria-hidden="true">↗</b></a>
 
         <div class="testimonials-divider"></div>
         <div class="featured-comment" aria-live="off">
