@@ -43,7 +43,7 @@ const activeIndex = ref(0)
           @click="activeIndex = index"
           @mouseenter="activeIndex = index"
         >
-          <div class="feature-step-content">
+          <div class="feature-step-content feature-copy">
             <h3>{{ item.title }}</h3>
             <p>{{ item.desc }}</p>
           </div>
@@ -120,24 +120,8 @@ const activeIndex = ref(0)
   display: block;
 }
 
-.feature-step-content h3 {
-  margin: 0 0 5px;
-  font-size: 16px;
-  font-weight: 700;
-  color: #111;
-  letter-spacing: -0.3px;
-  transition: color 0.15s ease;
-}
-
 .feature-step.is-active .feature-step-content h3 {
   color: #1878ec;
-}
-
-.feature-step-content p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #606060;
 }
 
 /* Kolom Kanan: Infografis / Foto Mockup */

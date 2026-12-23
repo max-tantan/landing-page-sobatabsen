@@ -337,3 +337,19 @@ li,td,th,label,input,select,button,.topbar nav a,.footer-nav a,.faq-item button,
   .plans-section .rubber-segment__thumb-label{font-size:.78rem}
   .closing-cta{padding-top:76px}
 }
+
+.feature-copy h3 {
+  margin: 0 0 5px;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  transition: color 0.15s ease;
+}
+
+.feature-copy p {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--muted);
+}
